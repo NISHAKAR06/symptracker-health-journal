@@ -33,19 +33,19 @@ export function Header({
   };
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-line bg-surface/95 px-4 backdrop-blur-sm sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-line bg-canvas/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
           onClick={onOpenSidebar}
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-ink-muted transition-colors hover:bg-canvas hover:text-ink lg:hidden"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink lg:hidden"
           aria-label="Open navigation menu"
         >
           <Menu className="h-5 w-5" />
         </button>
 
         <div className="min-w-0">
-          <h1 className="truncate text-base font-semibold tracking-tight text-ink sm:text-lg">
+          <h1 className="truncate text-sm font-semibold uppercase tracking-[0.06em] text-ink sm:text-base">
             {title}
           </h1>
           {description && (
@@ -56,9 +56,11 @@ export function Header({
 
       <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
         {/* Patient ID selector */}
-        <label className="flex items-center gap-2 rounded-lg border border-line bg-canvas/80 px-2.5 py-1.5 transition-colors focus-within:border-primary focus-within:bg-white focus-within:ring-2 focus-within:ring-primary/15">
-          <UserCheck className="h-4 w-4 shrink-0 text-primary" />
-          <span className="hidden text-xs font-medium text-ink-muted md:inline">Patient</span>
+        <label className="flex items-center gap-2 rounded-pill border border-line bg-surface px-3 py-1.5 transition-colors focus-within:border-primary-accent focus-within:ring-2 focus-within:ring-primary/25">
+          <UserCheck className="h-4 w-4 shrink-0 text-primary-accent" />
+          <span className="hidden text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-subtle md:inline">
+            ID
+          </span>
           <input
             type="text"
             value={draftId}
@@ -73,7 +75,7 @@ export function Header({
         </label>
 
         {/* Current date */}
-        <div className="hidden items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-muted md:flex">
+        <div className="hidden items-center gap-1.5 rounded-pill border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-ink-muted md:flex">
           <Calendar className="h-3.5 w-3.5 text-ink-subtle" />
           <span className="tabular-nums">{getTodayFormatted()}</span>
         </div>
@@ -81,4 +83,3 @@ export function Header({
     </header>
   );
 }
-

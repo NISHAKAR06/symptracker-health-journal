@@ -66,7 +66,7 @@ export function SymptomHistory({ patientId, refreshKey }) {
         action={
           <Link
             to="/log"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover"
+            className="inline-flex items-center justify-center gap-2 rounded-pill bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition-all hover:bg-primary-hover"
           >
             <PlusCircle className="h-4 w-4" />
             Log Symptom
@@ -75,23 +75,23 @@ export function SymptomHistory({ patientId, refreshKey }) {
       />
 
       {/* Summary & Filters bar */}
-      <div className="mb-5 rounded-card border border-line bg-surface p-4 shadow-card">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
-          <div className="flex items-center gap-2 text-sm text-ink-muted">
-            <span>Patient ID:</span>
-            <span className="rounded-md bg-canvas px-2 py-0.5 font-semibold tabular-nums text-ink">
+      <div className="mb-5 rounded-card border border-line bg-surface p-4 shadow-card sm:p-5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3.5">
+          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.08em] text-ink-muted">
+            <span>Patient ID</span>
+            <span className="rounded-pill border border-line-strong bg-canvas px-2.5 py-0.5 text-xs font-semibold tabular-nums text-white">
               {patientId}
             </span>
           </div>
           <div className="text-sm font-medium tabular-nums text-ink-muted">
             {hasActiveFilters ? (
               <>
-                Showing <span className="font-semibold text-ink">{filteredSymptoms.length}</span>{' '}
-                of <span className="font-semibold text-ink">{total}</span> records
+                Showing <span className="font-semibold text-white">{filteredSymptoms.length}</span>{' '}
+                of <span className="font-semibold text-white">{total}</span> records
               </>
             ) : (
               <>
-                Total records: <span className="font-semibold text-ink">{total}</span>
+                Total records: <span className="font-semibold text-white">{total}</span>
               </>
             )}
           </div>
@@ -100,14 +100,14 @@ export function SymptomHistory({ patientId, refreshKey }) {
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
           {/* Search */}
           <div className="relative md:col-span-5">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search symptom description..."
               aria-label="Search symptom description"
-              className="w-full rounded-lg border border-line bg-canvas/50 py-2 pl-9 pr-3 text-sm text-ink outline-none transition-colors placeholder:text-ink-subtle focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/15"
+              className="w-full rounded-xl border border-line bg-canvas py-2.5 pl-10 pr-3 text-sm text-ink outline-none transition-colors placeholder:text-ink-subtle focus:border-primary-accent focus:ring-2 focus:ring-primary/20"
             />
           </div>
 
@@ -117,10 +117,10 @@ export function SymptomHistory({ patientId, refreshKey }) {
               value={severityFilter}
               onChange={(e) => setSeverityFilter(e.target.value)}
               aria-label="Filter by severity range"
-              className="w-full rounded-lg border border-line bg-canvas/50 px-3 py-2 text-sm text-ink outline-none transition-colors focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/15"
+              className="w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink outline-none transition-colors focus:border-primary-accent focus:ring-2 focus:ring-primary/20"
             >
               {SEVERITY_FILTERS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
+                <option key={opt.value} value={opt.value} className="bg-surface text-ink">
                   {opt.label}
                 </option>
               ))}
@@ -134,7 +134,7 @@ export function SymptomHistory({ patientId, refreshKey }) {
               value={dateFilter}
               onChange={(e) => setDateFilter(e.target.value)}
               aria-label="Filter by recorded date"
-              className="w-full rounded-lg border border-line bg-canvas/50 px-3 py-2 text-sm tabular-nums text-ink outline-none transition-colors focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/15"
+              className="w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm tabular-nums text-ink outline-none transition-colors focus:border-primary-accent focus:ring-2 focus:ring-primary/20"
             />
           </div>
 
@@ -144,7 +144,7 @@ export function SymptomHistory({ patientId, refreshKey }) {
               type="button"
               onClick={clearFilters}
               disabled={!hasActiveFilters}
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-canvas hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-pill border border-line-strong bg-surface-raised px-3 py-2.5 text-sm font-medium text-ink-muted transition-colors hover:border-ink-subtle hover:text-ink disabled:cursor-not-allowed disabled:opacity-45"
             >
               <FilterX className="h-4 w-4" />
               Clear
@@ -174,7 +174,7 @@ export function SymptomHistory({ patientId, refreshKey }) {
           action={
             <Link
               to="/log"
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover"
+              className="inline-flex items-center gap-2 rounded-pill bg-primary px-6 py-2.5 text-sm font-semibold text-white shadow-glow transition-all hover:bg-primary-hover"
             >
               <PlusCircle className="h-4 w-4" />
               Log Your First Symptom
@@ -190,7 +190,7 @@ export function SymptomHistory({ patientId, refreshKey }) {
             <button
               type="button"
               onClick={clearFilters}
-              className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-canvas"
+              className="inline-flex items-center gap-2 rounded-pill border border-line-strong bg-surface-raised px-5 py-2 text-sm font-medium text-ink transition-colors hover:border-ink-subtle"
             >
               <FilterX className="h-4 w-4" />
               Clear Filters
@@ -203,4 +203,3 @@ export function SymptomHistory({ patientId, refreshKey }) {
     </div>
   );
 }
-

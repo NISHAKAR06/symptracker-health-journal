@@ -28,7 +28,7 @@ export function MainLayout({ patientId, onPatientIdChange, children }) {
   const meta = ROUTE_META[location.pathname] || ROUTE_META['/'];
 
   return (
-    <div className="flex min-h-screen bg-canvas text-ink">
+    <div className="flex min-h-screen bg-transparent text-ink">
       <Sidebar
         patientId={patientId}
         isOpen={sidebarOpen}
@@ -44,11 +44,10 @@ export function MainLayout({ patientId, onPatientIdChange, children }) {
           onOpenSidebar={() => setSidebarOpen(true)}
         />
 
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <main className="mx-auto w-full max-w-container flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
           {children}
         </main>
       </div>
     </div>
   );
 }
-

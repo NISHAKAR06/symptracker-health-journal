@@ -55,18 +55,18 @@ export default function App() {
         toastOptions={{
           duration: 3500,
           style: {
-            background: '#FFFFFF',
-            color: '#172033',
-            border: '1px solid #E7ECF2',
+            background: '#171E26',
+            color: '#F5F7FA',
+            border: '1px solid #2E3947',
             borderRadius: '12px',
             fontSize: '13px',
-            boxShadow: '0 4px 12px -2px rgba(23, 32, 51, 0.08)',
+            boxShadow: '0 12px 32px -12px rgba(0, 0, 0, 0.85)',
           },
           success: {
-            iconTheme: { primary: '#16A34A', secondary: '#FFFFFF' },
+            iconTheme: { primary: '#16E080', secondary: '#043424' },
           },
           error: {
-            iconTheme: { primary: '#DC2626', secondary: '#FFFFFF' },
+            iconTheme: { primary: '#FF3B5C', secondary: '#171E26' },
           },
         }}
       />

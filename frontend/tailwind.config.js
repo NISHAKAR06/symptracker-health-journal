@@ -4,39 +4,53 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Whoop-inspired dark scientific precision palette
         primary: {
-          DEFAULT: '#2563EB',
-          hover: '#1D4ED8',
-          soft: '#EFF6FF',
+          DEFAULT: '#4F57FB',
+          hover: '#6369FC',
+          accent: '#7D83FC',
+          soft: 'rgba(79, 87, 251, 0.14)',
         },
         secondary: {
-          DEFAULT: '#0F766E',
-          soft: '#F0FDFA',
+          DEFAULT: '#16E080',
+          surface: '#043424',
+          soft: 'rgba(4, 52, 36, 0.72)',
         },
-        canvas: '#F7F9FC',
-        surface: '#FFFFFF',
+        canvas: '#0A0D10',
+        surface: {
+          DEFAULT: '#11161C',
+          raised: '#171E26',
+          forest: '#043424',
+        },
         ink: {
-          DEFAULT: '#172033',
-          muted: '#64748B',
-          subtle: '#94A3B8',
+          DEFAULT: '#F5F7FA',
+          muted: '#9EAFB4',
+          subtle: '#7C7C7B',
         },
-        line: '#E7ECF2',
-        success: '#16A34A',
-        warning: '#F59E0B',
-        danger: '#DC2626',
+        line: {
+          DEFAULT: '#202832',
+          strong: '#2E3947',
+        },
+        success: '#16E080',
+        warning: '#FFBE0B',
+        danger: '#FF3B5C',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+        sans: ['"proxima-nova"', '"Plus Jakarta Sans"', 'Arial', 'Helvetica', 'sans-serif'],
       },
       boxShadow: {
-        card: '0 1px 2px 0 rgba(23, 32, 51, 0.04)',
-        'card-hover': '0 4px 12px -2px rgba(23, 32, 51, 0.06), 0 1px 3px 0 rgba(23, 32, 51, 0.04)',
+        card: '0 0 0 1px rgba(255, 255, 255, 0.02), 0 8px 24px -12px rgba(0, 0, 0, 0.65)',
+        'card-hover': '0 0 0 1px rgba(125, 131, 252, 0.25), 0 12px 32px -12px rgba(0, 0, 0, 0.8)',
+        glow: '0 0 0 1px rgba(79, 87, 251, 0.35), 0 0 24px -6px rgba(79, 87, 251, 0.45)',
       },
       borderRadius: {
-        card: '14px',
+        card: '16px',
+        pill: '50px',
+      },
+      maxWidth: {
+        container: '1440px',
       },
     },
   },
   plugins: [],
 };
-

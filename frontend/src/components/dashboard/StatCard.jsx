@@ -6,17 +6,17 @@ export function StatCard({
   accent = 'primary',
 }) {
   const accentClasses = {
-    primary: 'bg-primary-soft text-primary',
-    secondary: 'bg-secondary-soft text-secondary',
-    warning: 'bg-amber-50 text-amber-600',
-    danger: 'bg-red-50 text-danger',
-    violet: 'bg-indigo-50 text-indigo-600',
+    primary: 'bg-primary-soft text-primary-accent ring-1 ring-primary/25',
+    secondary: 'bg-surface-forest text-secondary ring-1 ring-secondary/30',
+    warning: 'bg-amber-500/15 text-warning ring-1 ring-amber-400/25',
+    danger: 'bg-red-500/15 text-danger ring-1 ring-red-400/25',
+    violet: 'bg-indigo-500/15 text-primary-accent ring-1 ring-primary-accent/25',
   };
 
   return (
-    <div className="flex h-full flex-col justify-between rounded-card border border-line bg-surface p-5 shadow-card transition-shadow duration-150 hover:shadow-card-hover">
+    <div className="flex h-full flex-col justify-between rounded-card border border-line bg-surface p-5 shadow-card transition-all duration-150 hover:border-line-strong hover:shadow-card-hover">
       <div className="flex items-start justify-between gap-3">
-        <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-ink-muted">
           {label}
         </p>
         {Icon && (
@@ -30,12 +30,15 @@ export function StatCard({
         )}
       </div>
 
-      <div className="mt-3">
-        <div className="text-2xl font-bold tracking-tight tabular-nums text-ink">
+      <div className="mt-4">
+        <div className="text-[28px] font-semibold leading-none tracking-[-0.025em] tabular-nums text-ink">
           {value}
         </div>
         {subtext && (
-          <p className="mt-1 truncate text-xs text-ink-muted" title={typeof subtext === 'string' ? subtext : undefined}>
+          <p
+            className="mt-2 truncate text-xs text-ink-muted"
+            title={typeof subtext === 'string' ? subtext : undefined}
+          >
             {subtext}
           </p>
         )}
@@ -43,4 +46,3 @@ export function StatCard({
     </div>
   );
 }
-
