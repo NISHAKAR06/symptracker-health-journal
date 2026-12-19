@@ -1,0 +1,2 @@
+"""Symptora backend application package."""
+
