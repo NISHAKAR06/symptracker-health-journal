@@ -33,19 +33,19 @@ export function Header({
   };
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-line bg-canvas/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-line bg-surface/95 px-4 backdrop-blur-sm sm:px-6 lg:px-10">
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
           onClick={onOpenSidebar}
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink lg:hidden"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line bg-surface text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink lg:hidden"
           aria-label="Open navigation menu"
         >
           <Menu className="h-5 w-5" />
         </button>
 
         <div className="min-w-0">
-          <h1 className="truncate text-sm font-semibold uppercase tracking-[0.06em] text-ink sm:text-base">
+          <h1 className="truncate font-heading text-base font-medium tracking-[-0.02em] text-ink sm:text-[17px]">
             {title}
           </h1>
           {description && (
@@ -56,9 +56,9 @@ export function Header({
 
       <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
         {/* Patient ID selector */}
-        <label className="flex items-center gap-2 rounded-pill border border-line bg-surface px-3 py-1.5 transition-colors focus-within:border-primary-accent focus-within:ring-2 focus-within:ring-primary/25">
-          <UserCheck className="h-4 w-4 shrink-0 text-primary-accent" />
-          <span className="hidden text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-subtle md:inline">
+        <label className="flex items-center gap-2 rounded-md border border-line bg-canvas px-2.5 py-1.5 transition-colors focus-within:border-primary focus-within:bg-white focus-within:ring-2 focus-within:ring-primary/15">
+          <UserCheck className="h-3.5 w-3.5 shrink-0 text-primary" />
+          <span className="hidden font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-ink-muted md:inline">
             ID
           </span>
           <input
@@ -70,12 +70,12 @@ export function Header({
             maxLength={64}
             aria-label="Active Patient ID"
             placeholder="PAT001"
-            className="w-20 bg-transparent text-xs font-semibold tabular-nums text-ink outline-none placeholder:text-ink-subtle sm:w-24 sm:text-sm"
+            className="w-20 bg-transparent font-mono text-xs font-semibold tabular-nums text-ink outline-none placeholder:text-ink-subtle sm:w-24"
           />
         </label>
 
         {/* Current date */}
-        <div className="hidden items-center gap-1.5 rounded-pill border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-ink-muted md:flex">
+        <div className="hidden items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 font-mono text-xs text-ink-muted md:flex">
           <Calendar className="h-3.5 w-3.5 text-ink-subtle" />
           <span className="tabular-nums">{getTodayFormatted()}</span>
         </div>

@@ -111,7 +111,7 @@ export function SymptomForm({ defaultPatientId, onSymptomSaved }) {
           <div>
             <label
               htmlFor="patient-id-input"
-              className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.09em] text-ink-muted"
+              className="mb-1.5 block font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink-muted"
             >
               Patient ID <span className="text-danger">*</span>
             </label>
@@ -126,10 +126,10 @@ export function SymptomForm({ defaultPatientId, onSymptomSaved }) {
               maxLength={MAX_PATIENT_ID_LENGTH}
               placeholder="e.g., PAT001"
               disabled={submitting}
-              className={`w-full rounded-xl border bg-canvas px-4 py-2.5 text-sm font-semibold tabular-nums text-ink outline-none transition-colors placeholder:text-ink-subtle focus:ring-2 sm:max-w-xs ${
+              className={`w-full rounded-md border bg-canvas px-3.5 py-2.5 font-mono text-sm font-medium tabular-nums text-ink outline-none transition-colors placeholder:text-ink-subtle focus:bg-white focus:ring-2 sm:max-w-xs ${
                 errors.patientId
-                  ? 'border-danger focus:border-danger focus:ring-red-500/20'
-                  : 'border-line focus:border-primary-accent focus:ring-primary/20'
+                  ? 'border-danger focus:border-danger focus:ring-red-100'
+                  : 'border-line focus:border-primary focus:ring-primary/15'
               }`}
             />
             {errors.patientId && (
@@ -141,15 +141,15 @@ export function SymptomForm({ defaultPatientId, onSymptomSaved }) {
 
           {/* Description */}
           <div>
-            <div className="mb-2 flex items-center justify-between">
+            <div className="mb-1.5 flex items-center justify-between">
               <label
                 htmlFor="symptom-description"
-                className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-ink-muted"
+                className="block font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink-muted"
               >
                 Symptom Description <span className="text-danger">*</span>
               </label>
               <span
-                className={`text-xs tabular-nums ${
+                className={`font-mono text-[11px] tabular-nums ${
                   description.length > MAX_DESCRIPTION_LENGTH
                     ? 'font-medium text-danger'
                     : 'text-ink-subtle'
@@ -169,10 +169,10 @@ export function SymptomForm({ defaultPatientId, onSymptomSaved }) {
               maxLength={MAX_DESCRIPTION_LENGTH}
               disabled={submitting}
               placeholder="Describe what you're experiencing..."
-              className={`w-full resize-y rounded-xl border bg-canvas px-4 py-3 text-sm leading-relaxed text-ink outline-none transition-colors placeholder:text-ink-subtle focus:ring-2 ${
+              className={`w-full resize-y rounded-md border bg-canvas px-3.5 py-2.5 text-sm leading-relaxed text-ink outline-none transition-colors placeholder:text-ink-subtle focus:bg-white focus:ring-2 ${
                 errors.description
-                  ? 'border-danger focus:border-danger focus:ring-red-500/20'
-                  : 'border-line focus:border-primary-accent focus:ring-primary/20'
+                  ? 'border-danger focus:border-danger focus:ring-red-100'
+                  : 'border-line focus:border-primary focus:ring-primary/15'
               }`}
             />
             {errors.description && (
@@ -187,28 +187,28 @@ export function SymptomForm({ defaultPatientId, onSymptomSaved }) {
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <label
                 htmlFor="severity-slider"
-                className="text-[11px] font-semibold uppercase tracking-[0.09em] text-ink-muted"
+                className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink-muted"
               >
                 Severity Rating <span className="text-danger">*</span>
               </label>
               <SeverityBadge severity={severity} />
             </div>
 
-            <div className="rounded-2xl border border-line bg-canvas p-5 sm:p-6">
+            <div className="rounded-lg border border-line bg-canvas p-5">
               <div className="mb-4 flex items-baseline justify-between">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-subtle">
+                <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-ink-muted">
                   1 · Very Mild
                 </span>
-                <div className="flex items-baseline gap-1.5">
+                <div className="flex items-baseline gap-1">
                   <span
-                    className="text-4xl font-semibold leading-none tabular-nums tracking-[-0.03em]"
+                    className="font-heading text-3xl font-medium leading-none tabular-nums tracking-[-0.03em]"
                     style={{ color: severityMeta.color }}
                   >
                     {severity}
                   </span>
-                  <span className="text-sm font-medium text-ink-subtle">/ 10</span>
+                  <span className="font-mono text-xs text-ink-subtle">/ 10</span>
                 </div>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-subtle">
+                <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-ink-muted">
                   10 · Very Severe
                 </span>
               </div>
@@ -233,7 +233,7 @@ export function SymptomForm({ defaultPatientId, onSymptomSaved }) {
               />
 
               {/* Numeric tick markers */}
-              <div className="mt-2.5 flex justify-between px-1 text-[11px] font-medium tabular-nums text-ink-subtle">
+              <div className="mt-2.5 flex justify-between px-1 font-mono text-[11px] tabular-nums text-ink-subtle">
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
                   <button
                     key={num}
@@ -241,7 +241,7 @@ export function SymptomForm({ defaultPatientId, onSymptomSaved }) {
                     disabled={submitting}
                     onClick={() => setSeverity(num)}
                     className={`h-5 w-5 rounded text-center transition-colors hover:text-ink ${
-                      severity === num ? 'font-bold text-white' : ''
+                      severity === num ? 'font-bold text-ink' : ''
                     }`}
                   >
                     {num}
@@ -250,13 +250,13 @@ export function SymptomForm({ defaultPatientId, onSymptomSaved }) {
               </div>
 
               {/* Scale legend */}
-              <div className="mt-5 grid grid-cols-2 gap-2 border-t border-line pt-4 sm:grid-cols-5">
+              <div className="mt-4 grid grid-cols-2 gap-2 border-t border-line pt-4 sm:grid-cols-5">
                 {SEVERITY_LEVELS.map((lvl) => {
                   const active = severity >= lvl.min && severity <= lvl.max;
                   return (
                     <div
                       key={lvl.label}
-                      className={`rounded-xl border px-2.5 py-2 text-center transition-all ${
+                      className={`rounded-md border px-2.5 py-1.5 text-center transition-colors ${
                         active ? '' : 'border-transparent bg-surface'
                       }`}
                       style={
@@ -269,10 +269,10 @@ export function SymptomForm({ defaultPatientId, onSymptomSaved }) {
                           : undefined
                       }
                     >
-                      <span className="block text-[11px] font-semibold tabular-nums">
+                      <span className="block font-mono text-[11px] font-semibold tabular-nums">
                         {lvl.min}–{lvl.max}
                       </span>
-                      <span className="block text-[11px] opacity-85">{lvl.label}</span>
+                      <span className="block text-[11px] opacity-90">{lvl.label}</span>
                     </div>
                   );
                 })}
@@ -289,7 +289,7 @@ export function SymptomForm({ defaultPatientId, onSymptomSaved }) {
           {/* API Error Banner */}
           {submitError && (
             <div
-              className="rounded-xl border border-red-500/30 bg-red-950/40 px-4 py-3 text-sm font-medium text-red-200"
+              className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
               role="alert"
             >
               {submitError}
@@ -302,7 +302,7 @@ export function SymptomForm({ defaultPatientId, onSymptomSaved }) {
               type="button"
               onClick={handleReset}
               disabled={submitting}
-              className="inline-flex items-center justify-center gap-2 rounded-pill border border-line-strong bg-surface-raised px-5 py-2.5 text-sm font-medium text-ink-muted transition-colors hover:border-ink-subtle hover:text-ink disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-line-strong bg-surface px-4 py-2.5 font-heading text-sm font-medium tracking-[0.01em] text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink disabled:cursor-not-allowed disabled:opacity-60"
             >
               <RotateCcw className="h-4 w-4" />
               Clear Form
@@ -311,7 +311,7 @@ export function SymptomForm({ defaultPatientId, onSymptomSaved }) {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center justify-center gap-2 rounded-pill bg-primary px-6 py-2.5 text-sm font-semibold text-white shadow-glow transition-all hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary-accent/40 disabled:cursor-not-allowed disabled:opacity-70"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 font-heading text-sm font-medium tracking-[0.015em] text-white shadow-glow transition-colors hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-70"
             >
               {submitting ? (
                 <>
@@ -329,20 +329,20 @@ export function SymptomForm({ defaultPatientId, onSymptomSaved }) {
         </div>
       </form>
 
-      {/* Confirmation card styled with Whoop deep forest raised surface */}
+      {/* Confirmation card */}
       {lastSaved && (
-        <div className="rounded-card border border-secondary/35 bg-surface-forest/80 p-5 shadow-card">
+        <div className="rounded-card border border-emerald-200 bg-emerald-50/70 p-5 shadow-card">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-3">
-              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary/15 text-secondary">
+              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-emerald-100 text-success">
                 <CheckCircle2 className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-white">
+                <h3 className="text-sm font-semibold text-emerald-950">
                   Entry recorded for {lastSaved.patient_id}
                 </h3>
-                <p className="mt-1 text-sm text-[#CFF6E6]">{lastSaved.description}</p>
-                <p className="mt-1 text-xs tabular-nums text-[#8ADDBB]">
+                <p className="mt-1 text-sm text-emerald-900">{lastSaved.description}</p>
+                <p className="mt-1 font-mono text-xs tabular-nums text-emerald-700">
                   ID #{lastSaved.id} · {formatLocalDate(lastSaved.timestamp)} at{' '}
                   {formatLocalTime(lastSaved.timestamp)}
                 </p>

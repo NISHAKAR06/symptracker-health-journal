@@ -19,16 +19,16 @@ function CustomTooltip({ active, payload }) {
   const meta = getSeverityMeta(Math.round(point.average_severity));
 
   return (
-    <div className="rounded-xl border border-line-strong bg-surface-raised px-3.5 py-2.5 shadow-card-hover">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-muted">
+    <div className="rounded-lg border border-line bg-surface px-3.5 py-2.5 shadow-card-hover">
+      <p className="font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-ink-muted">
         {formatShortChartDate(point.date)}
       </p>
-      <div className="mt-1.5 flex items-center gap-2">
+      <div className="mt-1 flex items-center gap-2">
         <span
-          className="h-2.5 w-2.5 rounded-full"
+          className="h-2 w-2 rounded-full"
           style={{ backgroundColor: meta.color }}
         />
-        <span className="text-sm font-bold tabular-nums text-white">
+        <span className="font-heading text-sm font-semibold tabular-nums text-ink">
           {Number(point.average_severity).toFixed(2)} / 10
         </span>
       </div>
@@ -42,7 +42,7 @@ function CustomTooltip({ active, payload }) {
 export function SeverityChart({
   data = [],
   height = 300,
-  strokeColor = '#7D83FC',
+  strokeColor = '#4B5BFC',
 }) {
   return (
     <div style={{ width: '100%', height }}>
@@ -54,20 +54,20 @@ export function SeverityChart({
           <CartesianGrid
             strokeDasharray="3 3"
             vertical={false}
-            stroke="#202832"
+            stroke="#E2E7F0"
           />
           <XAxis
             dataKey="date"
             tickFormatter={formatShortChartDate}
-            tick={{ fontSize: 11, fill: '#9EAFB4' }}
+            tick={{ fontSize: 11, fill: '#6B7C99' }}
             tickLine={false}
-            axisLine={{ stroke: '#202832' }}
+            axisLine={{ stroke: '#E2E7F0' }}
             minTickGap={24}
           />
           <YAxis
             domain={[1, 10]}
             ticks={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
-            tick={{ fontSize: 11, fill: '#9EAFB4' }}
+            tick={{ fontSize: 11, fill: '#6B7C99' }}
             tickLine={false}
             axisLine={false}
           />
@@ -77,10 +77,10 @@ export function SeverityChart({
             dataKey="average_severity"
             name="Avg Severity"
             stroke={strokeColor}
-            strokeWidth={2.5}
+            strokeWidth={2.25}
             connectNulls={false}
-            dot={{ r: 4, fill: '#11161C', stroke: strokeColor, strokeWidth: 2 }}
-            activeDot={{ r: 6, fill: strokeColor, stroke: '#0A0D10', strokeWidth: 2 }}
+            dot={{ r: 3.5, fill: '#FFFFFF', stroke: strokeColor, strokeWidth: 2 }}
+            activeDot={{ r: 5.5, fill: strokeColor, stroke: '#FFFFFF', strokeWidth: 2 }}
             isAnimationActive={false}
           />
         </LineChart>

@@ -1,8 +1,8 @@
 export function PageHeader({ title, subtitle, action = null }) {
   return (
-    <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h2 className="text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-[34px] sm:leading-tight">
+        <h2 className="font-heading text-3xl font-medium leading-[1.1] tracking-[-0.04em] text-ink sm:text-[32px]">
           {title}
         </h2>
         {subtitle && (

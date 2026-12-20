@@ -4,48 +4,50 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Whoop-inspired dark scientific precision palette
+        // Sardine AI inspired Swiss minimalist light palette
         primary: {
-          DEFAULT: '#4F57FB',
-          hover: '#6369FC',
-          accent: '#7D83FC',
-          soft: 'rgba(79, 87, 251, 0.14)',
+          DEFAULT: '#4B5BFC',
+          hover: '#3A49E6',
+          accent: '#7EA1F3',
+          soft: '#EEF1FF',
         },
         secondary: {
-          DEFAULT: '#16E080',
-          surface: '#043424',
-          soft: 'rgba(4, 52, 36, 0.72)',
+          DEFAULT: '#0F766E',
+          surface: '#ECFDF5',
+          soft: '#E6F4F1',
         },
-        canvas: '#0A0D10',
+        canvas: '#F6F8FC',
         surface: {
-          DEFAULT: '#11161C',
-          raised: '#171E26',
-          forest: '#043424',
+          DEFAULT: '#FFFFFF',
+          raised: '#F1F4F9',
+          forest: '#ECFDF5',
         },
         ink: {
-          DEFAULT: '#F5F7FA',
-          muted: '#9EAFB4',
-          subtle: '#7C7C7B',
+          DEFAULT: '#081026',
+          muted: '#6B7C99',
+          subtle: '#A4ACC4',
         },
         line: {
-          DEFAULT: '#202832',
-          strong: '#2E3947',
+          DEFAULT: '#E2E7F0',
+          strong: '#CBD4E3',
         },
-        success: '#16E080',
-        warning: '#FFBE0B',
-        danger: '#FF3B5C',
+        success: '#16A34A',
+        warning: '#D97706',
+        danger: '#DC2626',
       },
       fontFamily: {
-        sans: ['"proxima-nova"', '"Plus Jakarta Sans"', 'Arial', 'Helvetica', 'sans-serif'],
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        heading: ['"fkGroteskNeue"', '"Space Grotesk"', 'Inter', 'sans-serif'],
+        mono: ['"fkGroteskMono"', '"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        card: '0 0 0 1px rgba(255, 255, 255, 0.02), 0 8px 24px -12px rgba(0, 0, 0, 0.65)',
-        'card-hover': '0 0 0 1px rgba(125, 131, 252, 0.25), 0 12px 32px -12px rgba(0, 0, 0, 0.8)',
-        glow: '0 0 0 1px rgba(79, 87, 251, 0.35), 0 0 24px -6px rgba(79, 87, 251, 0.45)',
+        card: '0 1px 2px 0 rgba(8, 16, 38, 0.04)',
+        'card-hover': '0 4px 12px -2px rgba(8, 16, 38, 0.06), 0 1px 3px 0 rgba(8, 16, 38, 0.03)',
+        glow: '0 1px 3px 0 rgba(75, 91, 252, 0.25), 0 4px 12px -2px rgba(75, 91, 252, 0.18)',
       },
       borderRadius: {
-        card: '16px',
-        pill: '50px',
+        card: '12px',
+        pill: '8px',
       },
       maxWidth: {
         container: '1440px',

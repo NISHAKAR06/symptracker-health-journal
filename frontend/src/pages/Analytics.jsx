@@ -27,7 +27,7 @@ export function Analytics({ patientId, refreshKey }) {
         action={
           <Link
             to="/log"
-            className="inline-flex items-center justify-center gap-2 rounded-pill bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition-all hover:bg-primary-hover"
+            className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 font-heading text-sm font-medium tracking-[0.015em] text-white shadow-glow transition-colors hover:bg-primary-hover"
           >
             <PlusCircle className="h-4 w-4" />
             Log Symptom
@@ -94,20 +94,20 @@ export function Analytics({ patientId, refreshKey }) {
           <div className="rounded-card border border-line bg-surface p-6 shadow-card">
             <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h3 className="text-base font-semibold tracking-tight text-ink">
+                <h3 className="font-heading text-base font-medium tracking-[-0.015em] text-ink">
                   30-Day Average Symptom Severity Trend
                 </h3>
                 <p className="mt-0.5 text-xs text-ink-muted">
                   Daily UTC averages for Patient{' '}
-                  <span className="font-semibold tabular-nums text-white">{patientId}</span>.
+                  <span className="font-mono font-semibold tabular-nums text-ink">{patientId}</span>.
                   Future entries are excluded and days without logs remain blank.
                 </p>
               </div>
               {analytics.average_severity !== null && (
-                <div className="inline-flex items-center gap-2 self-start rounded-pill border border-secondary/30 bg-surface-forest/70 px-3.5 py-1.5 text-xs font-medium text-[#A9EED1] sm:self-auto">
-                  <span className="h-2 w-2 rounded-full bg-secondary" />
+                <div className="inline-flex items-center gap-2 self-start rounded-md border border-primary/20 bg-primary-soft px-3 py-1.5 font-mono text-xs font-medium text-ink-muted sm:self-auto">
+                  <span className="h-2 w-2 rounded-full bg-primary" />
                   <span>Period avg:</span>
-                  <span className="font-bold tabular-nums text-white">
+                  <span className="font-semibold tabular-nums text-primary">
                     {analytics.average_severity.toFixed(2)} / 10
                   </span>
                 </div>
@@ -122,19 +122,19 @@ export function Analytics({ patientId, refreshKey }) {
                 action={
                   <Link
                     to="/log"
-                    className="inline-flex items-center gap-2 rounded-pill bg-primary px-6 py-2.5 text-sm font-semibold text-white shadow-glow transition-all hover:bg-primary-hover"
+                    className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 font-heading text-sm font-medium tracking-[0.015em] text-white shadow-glow transition-colors hover:bg-primary-hover"
                   >
                     <PlusCircle className="h-4 w-4" />
                     Log Your First Symptom
                   </Link>
                 }
-                className="border-line-strong bg-canvas py-12"
+                className="border-line bg-canvas py-12"
               />
             ) : (
               <SeverityChart
                 data={analytics.daily_trend}
                 height={360}
-                strokeColor="#16E080"
+                strokeColor="#4B5BFC"
               />
             )}
           </div>

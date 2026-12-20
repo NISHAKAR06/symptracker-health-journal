@@ -10,14 +10,14 @@ export function RecentSymptoms({ symptoms }) {
     <div className="flex h-full flex-col rounded-card border border-line bg-surface shadow-card">
       <div className="flex items-center justify-between border-b border-line px-5 py-4">
         <div>
-          <h3 className="text-sm font-semibold tracking-tight text-ink">
+          <h3 className="font-heading text-sm font-medium tracking-[-0.01em] text-ink">
             Recent Symptom Activity
           </h3>
           <p className="text-xs text-ink-muted">Latest 5 recorded entries</p>
         </div>
         <Link
           to="/history"
-          className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.06em] text-primary-accent transition-colors hover:text-white"
+          className="inline-flex items-center gap-1 text-xs font-medium text-primary transition-colors hover:text-primary-hover"
         >
           View all
           <ArrowRight className="h-3.5 w-3.5" />
@@ -28,13 +28,13 @@ export function RecentSymptoms({ symptoms }) {
         {latestFive.map((entry) => (
           <div
             key={entry.id}
-            className="flex items-start justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-surface-raised/70"
+            className="flex items-start justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-canvas"
           >
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-ink" title={entry.description}>
                 {entry.description}
               </p>
-              <p className="mt-1 flex items-center gap-1.5 text-xs tabular-nums text-ink-muted">
+              <p className="mt-1 flex items-center gap-1.5 font-mono text-[11px] tabular-nums text-ink-muted">
                 <Clock className="h-3 w-3 shrink-0 text-ink-subtle" />
                 <span>{formatLocalDate(entry.timestamp)}</span>
                 <span className="text-ink-subtle">·</span>
