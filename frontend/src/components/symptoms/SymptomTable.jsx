@@ -23,7 +23,7 @@ export function SymptomTable({ symptoms }) {
               <th className="w-40 px-5 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted">
                 Recorded Date
               </th>
-              <th className="w-32 px-5 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted">
+              <th className="w-36 whitespace-nowrap px-5 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted">
                 Recorded Time
               </th>
             </tr>
