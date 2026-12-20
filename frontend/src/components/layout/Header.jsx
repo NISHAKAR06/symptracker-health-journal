@@ -62,6 +62,8 @@ export function Header({
             ID
           </span>
           <input
+            id="header-patient-id"
+            name="header_patient_id"
             type="text"
             value={draftId}
             onChange={(e) => setDraftId(e.target.value)}
