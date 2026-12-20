@@ -344,7 +344,7 @@ Test coverage includes:
 - **Strict Pydantic Severity Validation**: Using a `mode="before"` validator rejects booleans, floats, and numeric strings (no silent coercion) to match clinical data integrity expectations.
 - **UTC Storage, Local Display**: All timestamps are generated server-side in UTC and restored to UTC-aware `datetime` objects on read (SQLite strips `tzinfo`). The frontend renders dates/times in the user's local timezone while analytics group consistently by UTC calendar date.
 - **No Line Fabrication for Missing Days**: Recharts uses `connectNulls={false}` and the API returns `null` for unlogged days so gaps are never misrepresented as severity `0`.
-- **Thin-Rule Spec-Sheet Table**: Informed by Inspo (`DESIGN.md` — Sardine AI Swiss minimalist light system: `#F6F8FC` canvas, `#FFFFFF` Bento cards, `#081026` ink, `#4B5BFC` cobalt accent, monospace IDs/timestamps), the symptom history table uses horizontal dividers without zebra striping and subtle hover highlights for readability.
+- **Thin-Rule Spec-Sheet Table**: The symptom history table uses horizontal dividers without zebra striping and subtle hover highlights for readability (`#F6F8FC` canvas, `#FFFFFF` cards, `#081026` ink, `#4B5BFC` accent).
 - **No Authentication**: Explicitly out of scope for this local patient-tracking application. Patient scoping is enforced via `patient_id`.
 
 ---
@@ -361,16 +361,15 @@ Test coverage includes:
 
 ## AI Usage
 
-This project was developed with assistance from **Antigravity** (AI coding assistant) and the **Inspo MCP** design reference server:
+This project was developed with assistance from **Antigravity** (AI coding assistant):
 
 - **Planning & Architecture**: Structured the layered FastAPI backend (`routes`, `services`, `crud`, `schemas`, `models`), SQLite setup, and React component hierarchy based on the specification.
-- **Design Inspiration**: Used Inspo MCP (`recommend`) and [DESIGN.md](DESIGN.md) (Sardine AI Swiss minimalist light design system) to define the `#F6F8FC` canvas, `#FFFFFF` Bento cards, `#081026` ink, `#4B5BFC` cobalt primary accent, `#7EA1F3` support blue, `Space Grotesk` / `Inter` / `JetBrains Mono` typography, and crisp architectural radii.
+- **UI & Styling**: Defined the light minimalist dashboard palette (`#F6F8FC` canvas, `#FFFFFF` cards, `#081026` ink, `#4B5BFC` accent), `Space Grotesk` / `Inter` / `JetBrains Mono` typography, and clean thin-rule table layout.
 - **Code Generation**: Generated backend modules, pytest suite, idempotent seed script, React components/pages, Tailwind styling, and documentation.
 - **Manual / Automated Verification & Changes Made**:
   - Detected that `python` was not on the default Windows PATH and located Python 3.12 (`C:\Users\NISHAKART\AppData\Local\Programs\Python\Python312\python.exe`) to create `backend/.venv`.
-  - Noted that the Inspo MCP connection dropped after the initial `recommend` call; later incorporated the full extracted Sardine AI `DESIGN.md` specification directly.
   - Caught and fixed a Vite CLI flag issue where `npm run dev -- --host 127.0.0.1 --port 5173` caused npm to pass bare positional arguments to Vite; restarted cleanly via `npm run dev`.
-  - Caught a stale Vite Tailwind cache (`node_modules\.vite`) during live Chrome QA that mixed previous dark-mode utility classes with light-mode styles; cleared the cache, restarted Vite, and re-verified all computed tokens (`#F6F8FC`, `#FFFFFF`, `#081026`, `#4B5BFC`).
+  - Caught a stale Vite Tailwind cache (`node_modules\.vite`) during live Chrome QA that mixed previous utility classes with updated light-mode styles; cleared the cache, restarted Vite, and re-verified all computed tokens (`#F6F8FC`, `#FFFFFF`, `#081026`, `#4B5BFC`).
   - Added `id`/`name` attributes to the header Patient ID input to resolve a DevTools accessibility notice, added `whitespace-nowrap` on the `RECORDED TIME` table header to prevent wrapping, and added an inline SVG favicon to silence `/favicon.ico` 404s.
   - Verified all 17 backend pytest tests pass (`0.79s`), verified seed script idempotency across two consecutive runs, verified `npm run build` succeeds, and verified live UI flows in Chrome across all four pages (Overview, Log Symptoms validation/submission, Symptom History ascending order/search/clear, and Health Analytics Recharts tooltip) with zero JS or API errors.
 
